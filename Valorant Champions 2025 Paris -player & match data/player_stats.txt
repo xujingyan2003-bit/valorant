@@ -1,0 +1,30 @@
+player_name 选手姓名
+team	选手所在队伍名
+player_id		选手id
+agents	选手使用的英雄名字
+rounds	选手参与的比赛回合总数
+rating	Player Rating（评估选手的指标）
+acs		Average Combat Score	（评估选手的指标）平均战斗得分
+kd_ratio	Kill-Death Ratio（评估选手的指标）击杀数和死亡数的比
+kast		Kill, Assist, Survive, Trade Ratio（评估选手的指标）每轮贡献百分比
+adr		Average Damage per Round   每轮平均伤害
+kpr		Kills per Round  每轮平均击杀数
+apr		Assists per Round 每轮平均助攻
+fkpr		First Kills per Round 每轮平均首杀数
+fdpr		First Deaths per Round 每轮平均首死数
+k_max	Headshot Percentage 爆头率
+kills		总击杀数
+deaths	总死亡数
+assists	总助攻数
+first_kills	总首杀数
+first_deaths	总首死数
+
+根据查找选手姓名或者id可以得到选手的一些比赛的信息以及他的实力
+（评估选手的指标都是越高越好）可以用平均数进行区分进行评价 （acs kd kast）（比如acs和kd较高可以说该玩家的个人能力较强，kast较高可以说该玩家的团队贡献程度大）其他的可不要评价
+
+也可以根据查询队伍名称分析
+① 列出该队伍所有选手的姓名（player_name）、所属队伍（team）及选手 ID（player_id）；
+② 分别统计每位选手的核心评估指标（rating、acs、kd_ratio、kast）数值，找出队伍中这四项指标各自的最高值对应的选手；
+③ 计算每位选手的 “每轮贡献效率”（kpr+apr），并说明该队伍中 “每轮贡献效率” 最高的选手是谁；
+④ 对比队伍内所有选手的爆头率（k_max）和每轮平均首杀数（fkpr），指出爆头率 TOP2 且 fkpr≥0.15 的选手；
+⑤ 结合选手的总首杀数（first_kills）、总首死数（first_deaths）及参与回合数（rounds），分析该队伍中 “首杀能力优于首死风险”（first_kills/rounds > first_deaths/rounds，即 fkpr > fdpr）的选手有哪些？

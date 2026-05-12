@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Valorant Champions 2025 Data Analysis System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: "Segoe UI", "PingFang SC", "Arial", sans-serif;
+        background: #f5f7fa;
+        margin: 0;
+      }
+      header {
+        background: #35495e;
+        color: #fff;
+        padding: 24px 0;
+        text-align: center;
+        font-size: 2rem;
+        letter-spacing: 2px;
+      }
+      main {
+        max-width: 900px;
+        margin: 32px auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px #0001;
+        padding: 32px;
+      }
+      section {
+        margin-bottom: 36px;
+      }
+      h2 {
+        color: #35495e;
+        margin-top: 0;
+      }
+      .btn {
+        background: #41b883;
+        color: #fff;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+        margin: 8px 8px 8px 0;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: #2c8f6b;
+      }
+      .desc {
+        color: #333;
+        margin: 10px 0 20px 0;
+      }
+      .input-row {
+        margin: 8px 0;
+      }
+      label {
+        margin-right: 8px;
+        font-weight: bold;
+      }
+      input,
+      select,
+      textarea {
+        padding: 7px 14px;
+        border-radius: 4px;
+        border: 1px solid #bbb;
+      }
+      .output {
+        background: #f9fafb;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 12px 18px;
+        margin-top: 14px;
+        min-height: 40px;
+        font-size: 1rem;
+      }
+      .footer {
+        text-align: center;
+        font-size: 0.95rem;
+        color: #777;
+        margin: 40px 0 0 0;
+      }
+      .emoji {
+        font-size: 1.1em;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .loading {
+        color: #3498db;
+      }
+      .success {
+        color: #27ae60;
+      }
+      .error {
+        color: #e74c3c;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      Valorant Champions 2025 Data Analysis System <span class="emoji">📊</span>
+    </header>
+    <main>
+      <section>
+        <h2>System Entry</h2>
+        <div>
+          <button class="btn" onclick="showSection('match_overview')">
+            Match Overview
+          </button>
+          <button class="btn" onclick="showSection('agent_util')">
+            Agent Usage Analysis
+          </button>
+          <button class="btn" onclick="showSection('player_performance')">
+            Player Performance Analysis
+          </button>
+          <button class="btn" onclick="showSection('match_detail')">
+            Match Detail Analysis
+          </button>
+          <button class="btn" onclick="showSection('map_stats')">
+            Map Statistics
+          </button>
+          <button class="btn" onclick="showSection('team_player')">
+            Team & Player Comprehensive Analysis
+          </button>
+          <button class="btn" onclick="showSection('crud')">CRUD</button>
+        </div>
+      </section>
+
+      <!-- Match Overview  -->
+      <section id="match_overview-section" style="display: none">
+        <h2>Match Overview</h2>
+        <div class="desc">
+          Step 1: Enter team name; Step 2: Select match ID to view more details.
+        </div>
+        <div class="input-row" id="mo-step1">
+          <label>Team Name:</label>
+          <input id="overview-team-input" placeholder="e.g. T1" />
+          <button class="btn" onclick="getMatchIdsByTeam()">
+            Find Match IDs
+          </button>
+        </div>
+        <div class="input-row" id="mo-step2" style="display: none">
+          <label for="overview-matchid-select">Match ID:</label>
+          <select id="overview-matchid-select"></select>
+          <button class="btn" onclick="queryMatchDetail()">
+            Query Details
+          </button>
+        </div>
+        <div class="output" id="match_overview-output"></div>
+      </section>
+
+      <!-- Agent Usage Analysis -->
+      <section id="agent_util-section" style="display: none">
+        <h2>Agent Usage Analysis</h2>
+        <div class="desc">
+          Enter agent name to analyze its usage rate on different maps. Top 3
+          maps and visualization will be listed.
+        </div>
+        <div class="input-row">
+          <label>Agent:</label>
+          <input id="agent-util-input" placeholder="e.g. Sage" />
+          <button class="btn" onclick="getAgentUtil()">Analyze Agent</button>
+        </div>
+        <div class="output" id="agent_util-output"></div>
+      </section>
+
+      <!-- Player Performance Analysis  -->
+      <section id="player_performance-section" style="display: none">
+        <h2>Player Performance Analysis</h2>
+        <div class="desc">
+          Enter player name to evaluate their multi-kill, clutch, economic and
+          other multidimensional abilities, with a visual report.
+        </div>
+        <div class="input-row">
+          <label>Player Name:</label>
+          <input id="perf-player-input" placeholder="e.g. Jinggg" />
+          <button class="btn" onclick="getPlayerPerformance()">
+            Analyze Player
+          </button>
+        </div>
+        <div class="output" id="player_performance-output"></div>
+      </section>
+
+      <!-- Match Detail Analysis -->
+      <section id="match_detail-section" style="display: none">
+        <h2>Match Detail Analysis</h2>
+        <div class="desc">
+          Enter match ID to view key data comparison and detailed report for a
+          single match.
+        </div>
+        <div class="input-row">
+          <label>Match ID:</label>
+          <input id="match-detail-input" placeholder="e.g. 542195" />
+          <button class="btn" onclick="getMatchDetail()">
+            Analyze Match Detail
+          </button>
+        </div>
+        <div class="output" id="match_detail-output"></div>
+      </section>
+
+      <!-- Map Statistics -->
+      <section id="map_stats-section" style="display: none">
+        <h2>Map Statistics</h2>
+        <div class="desc">
+          You can perform map-related statistics and analysis by
+          <b>map name</b>.
+        </div>
+        <div class="input-row" style="margin-bottom: 10px">
+          <label>Map Name:</label>
+          <input id="map-stats-input" placeholder="e.g. Lotus" />
+          <button class="btn" onclick="getMapStats()">Query Map Stats</button>
+        </div>
+        <div class="output" id="map_stats-output"></div>
+      </section>
+
+      <!-- Team & Player Comprehensive Analysis  -->
+      <section id="team_player-section" style="display: none">
+        <h2>Team & Player Comprehensive Analysis</h2>
+        <div class="desc">
+          Please select operation: Team Analysis, Player Query.<br />(You can
+          query multiple times.)
+        </div>
+        <div id="tp-menu">
+          <div class="input-row">
+            <label>Please select:</label>
+            <select id="tp-mainmenu">
+              <option value="1">1. Team Analysis</option>
+              <option value="2">2. Player Query</option>
+            </select>
+            <button class="btn" onclick="tpHandleMenu()">Confirm</button>
+          </div>
+        </div>
+        <div id="tp-teamlist" style="display: none">
+          <div>All Available Teams:</div>
+          <ul
+            id="tp-team-ul"
+            style="list-style: none; padding-left: 0; margin: 10px 0"
+          ></ul>
+        </div>
+        <div id="tp-playerquery" style="display: none">
+          <div class="input-row">
+            <label>Please enter player name or ID:</label>
+            <input
+              id="tp-player-input"
+              type="text"
+              placeholder="e.g. Jinggg or 7378"
+            />
+            <button class="btn" onclick="tpQueryPlayer()">Query</button>
+          </div>
+        </div>
+        <div class="output" id="team_player-output"></div>
+      </section>
+
+      <!-- CRUD -->
+      <section id="crud-section" style="display: none">
+        <h2>Match Info CRUD Module</h2>
+        <div class="desc">
+          Supports viewing, adding, updating, deleting, exporting, etc. of match
+          info data (matches_overview table). Please fill in the relevant fields
+          as needed.
+        </div>
+
+        <div class="input-row">
+          <label>Operation Type:</label>
+          <select id="crud-type" onchange="crudOpSwitch()">
+            <option value="list">View All</option>
+            <option value="search">Search by Team</option>
+            <option value="insert">Insert New Match</option>
+            <option value="update">Update Info</option>
+            <option value="delete">Delete Record</option>
+            <option value="export">Export CSV</option>
+            <option value="recent">Recent N Matches</option>
+          </select>
+        </div>
+        <div id="crud-input-fields"></div>
+        <button class="btn" onclick="doCrudOp()">Execute</button>
+        <div class="output" id="crud-output"></div>
+      </section>
+    </main>
+    <div class="footer">
+      © 2025 Valorant Champions Data Analysis System| Powered by ChatGPT
+    </div>
+
+    <script>
+      // API base URL
+      const API_BASE = "http://127.0.0.1:5000/api";
+
+      // Escape HTML special chars to prevent XSS
+      function escapeHtml(text) {
+        const map = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        };
+        return text.replace(/[&<>"']/g, (m) => map[m]);
+      }
+
+      // Generate CRUD table
+      function generateCrudTable(data) {
+        if (!data || data.length === 0) {
+          return '<p style="color: #999;">No data</p>';
+        }
+
+        const columns = Object.keys(data[0]);
+        let html =
+          '<table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px;">';
+
+        // Table head
+        html += '<thead><tr style="background-color: #41b883; color: white;">';
+        columns.forEach((col) => {
+          html += `<th style="border: 1px solid #ddd; padding: 8px; text-align: left; font-weight: bold;">${escapeHtml(
+            col
+          )}</th>`;
+        });
+        html += "</tr></thead>";
+
+        // Table body
+        html += "<tbody>";
+        data.forEach((row, idx) => {
+          html += `<tr style="background-color: ${
+            idx % 2 === 0 ? "#f9f9f9" : "#fff"
+          }; border: 1px solid #ddd;">`;
+          columns.forEach((col) => {
+            let val = row[col];
+            // Truncate long text
+            if (typeof val === "string" && val.length > 50) {
+              val = val.substring(0, 50) + "...";
+            }
+            html += `<td style="border: 1px solid #ddd; padding: 8px; word-break: break-all;">${escapeHtml(
+              String(val)
+            )}</td>`;
+          });
+          html += "</tr>";
+        });
+        html += "</tbody></table>";
+
+        return html;
+      }
+
+      // =====================
+      // Section display control
+      // =====================
+      function showSection(name) {
+        [
+          "match_overview",
+          "agent_util",
+          "player_performance",
+          "match_detail",
+          "map_stats",
+          "team_player",
+          "crud",
+        ].forEach((id) => {
+          document.getElementById(id + "-section").style.display =
+            id === name ? "block" : "none";
+        });
+        if (name === "team_player") {
+          document.getElementById("tp-teamlist").style.display = "none";
+          document.getElementById("tp-playerquery").style.display = "none";
+          document.getElementById("tp-menu").style.display = "";
+          document.getElementById("team_player-output").innerHTML = "";
+        }
+      }
+
+      // =====================
+      // Match Overview
+      // =====================
+      function getMatchIdsByTeam() {
+        let team = document.getElementById("overview-team-input").value.trim();
+        let output = document.getElementById("match_overview-output");
+        let step2box = document.getElementById("mo-step2");
+
+        if (!team) {
+          output.innerHTML = "Please enter team name!";
+          step2box.style.display = "none";
+          return;
+        }
+
+        output.innerHTML = '<span class="loading">⏳ Querying...</span>';
+
+        fetch(`${API_BASE}/match/team`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ team_name: team }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let matchArr = data.match_ids;
+              let playerNames = data.player_names || "No players found";
+              output.innerHTML =
+                `Team <b>${team}</b> participated in the following match IDs:<br>` +
+                matchArr
+                  .map(
+                    (id) =>
+                      `<span style='color:#41b883;font-weight:bold;'>${id}</span>`
+                  )
+                  .join(" , ") +
+                `<br>Team Members: <b>${playerNames}</b>` +
+                "<br>Please select an ID to view details.";
+              let sel = document.getElementById("overview-matchid-select");
+              sel.innerHTML = matchArr
+                .map((id) => `<option value="${id}">${id}</option>`)
+                .join("");
+              step2box.style.display = "";
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+              step2box.style.display = "none";
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+            step2box.style.display = "none";
+          });
+      }
+
+      function queryMatchDetail() {
+        let sel = document.getElementById("overview-matchid-select");
+        let mid = sel.value;
+        let output = document.getElementById("match_overview-output");
+
+        if (!mid) {
+          output.innerHTML += "<br>Please select a match_id first!";
+          return;
+        }
+
+        output.innerHTML =
+          '<span class="loading">⏳ Loading match details...</span>';
+
+        fetch(`${API_BASE}/match/${mid}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html = "";
+              if (data.details_report_html) {
+                html = `<pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; background: #f5f5f5; padding: 12px; border-radius: 4px;">${escapeHtml(data.details_report_html)}</pre>`;
+              }
+              output.innerHTML = html;
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      // =====================
+      // Agent Usage Analysis
+      // =====================
+      function getAgentUtil() {
+        let agent = document.getElementById("agent-util-input").value.trim();
+        let output = document.getElementById("agent_util-output");
+
+        if (!agent) {
+          output.innerHTML = "Please enter agent name!";
+          return;
+        }
+
+        output.innerHTML = '<span class="loading">⏳ Analyzing...</span>';
+
+        fetch(`${API_BASE}/agent/${encodeURIComponent(agent)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html = data.report_html || "";
+              if (data.chart_image) {
+                html += `<br><br><img src="${data.chart_image}" style="max-width:100%; height:auto; border-radius:8px; margin-top:16px;">`;
+              }
+              output.innerHTML = html;
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      // =====================
+      // Player Performance Analysis
+      // =====================
+      function getPlayerPerformance() {
+        let player = document.getElementById("perf-player-input").value.trim();
+        let output = document.getElementById("player_performance-output");
+
+        if (!player) {
+          output.innerHTML = "Please enter player name!";
+          return;
+        }
+
+        output.innerHTML = '<span class="loading">⏳ Analyzing...</span>';
+
+        fetch(`${API_BASE}/player/${encodeURIComponent(player)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html = `<pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; background: #f5f5f5; padding: 12px; border-radius: 4px;">${escapeHtml(
+                data.report_html || ""
+              )}</pre>`;
+              if (data.chart_image) {
+                html += `<br><br><img src="${data.chart_image}" style="max-width:100%; height:auto; border-radius:8px; margin-top:16px;">`;
+              }
+              output.innerHTML = html;
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      // =====================
+      // Match Detail Analysis
+      // =====================
+      function getMatchDetail() {
+        let mid = document.getElementById("match-detail-input").value.trim();
+        let output = document.getElementById("match_detail-output");
+
+        if (!mid) {
+          output.innerHTML = "Please enter match ID!";
+          return;
+        }
+
+        output.innerHTML = '<span class="loading">⏳ Loading...</span>';
+
+        fetch(`${API_BASE}/match/${mid}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html = "";
+              if (data.details_report_html) {
+                html = `<pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; background: #f5f5f5; padding: 12px; border-radius: 4px;">${escapeHtml(data.details_report_html)}</pre>`;
+              }
+              if (data.chart_image) {
+                html += `<br><br><img src="${data.chart_image}" style="max-width:100%; height:auto; border-radius:8px; margin-top:16px;">`;
+              }
+              output.innerHTML = html;
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      // =====================
+      // Map Statistics
+      // =====================
+      function getMapStats() {
+        let map = document.getElementById("map-stats-input").value.trim();
+        let output = document.getElementById("map_stats-output");
+
+        if (!map) {
+          output.innerHTML = "Please enter map name!";
+          return;
+        }
+
+        output.innerHTML = '<span class="loading">⏳ Querying...</span>';
+
+        fetch(`${API_BASE}/maps/${encodeURIComponent(map)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html = `${data.map_name} has been played in ${data.times_played} matches, with an attack win rate of ${data.attack_win_rate} and a defense win rate of ${data.defense_win_rate}.`;
+              if (data.chart_image) {
+                html += `<br><br><img src="${data.chart_image}" style="max-width:100%; height:auto; border-radius:8px; margin-top:16px;">`;
+              }
+              output.innerHTML = html;
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      // =====================
+      // Team & Player Comprehensive Analysis
+      // =====================
+      function tpHandleMenu() {
+        let sel = document.getElementById("tp-mainmenu").value;
+        let teamlist = document.getElementById("tp-teamlist");
+        let playerquery = document.getElementById("tp-playerquery");
+        let output = document.getElementById("team_player-output");
+
+        teamlist.style.display = "none";
+        playerquery.style.display = "none";
+        output.innerHTML = "";
+
+        if (sel === "1") {
+          teamlist.style.display = "";
+          tpShowTeamList();
+        } else if (sel === "2") {
+          playerquery.style.display = "";
+        }
+      }
+
+      function tpShowTeamList() {
+        let ul = document.getElementById("tp-team-ul");
+        ul.innerHTML = '<span class="loading">⏳ Loading team list...</span>';
+
+        fetch(`${API_BASE}/teams`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let teams = data.teams;
+              ul.innerHTML = teams
+                .map(
+                  (t, i) => `<li>
+                        <button class="btn" style="padding:2px 18px;margin:4px;" onclick="tpSelectTeam('${t}')">${
+                    i + 1
+                  }. ${t}</button>
+                    </li>`
+                )
+                .join("");
+            } else {
+              ul.innerHTML = `<span class="error">❌ Load failed: ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            ul.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      function tpSelectTeam(team) {
+        let output = document.getElementById("team_player-output");
+        output.innerHTML = `<span class="loading">⏳ Analyzing team...</span>`;
+
+        fetch(`${API_BASE}/team-analysis/${encodeURIComponent(team)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html = `<pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; background: #f5f5f5; padding: 12px; border-radius: 4px;">${escapeHtml(
+                data.report_html || ""
+              )}</pre>`;
+              if (data.chart_image) {
+                html += `<br><br><img src="${data.chart_image}" style="max-width:100%; height:auto; border-radius:8px; margin-top:16px;">`;
+              }
+              html += `<br><br><button class="btn" onclick="tpResetMenu()" style="background-color: #e74c3c;">← Back to Menu</button>`;
+              output.innerHTML = html;
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      function tpQueryPlayer() {
+        let val = document.getElementById("tp-player-input").value.trim();
+        let output = document.getElementById("team_player-output");
+
+        if (!val) {
+          output.innerHTML = "Please enter player name or ID!";
+          return;
+        }
+
+        output.innerHTML = '<span class="loading">⏳ Querying...</span>';
+
+        fetch(`${API_BASE}/player-query/${encodeURIComponent(val)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html = `<pre style="white-space: pre-wrap; word-wrap: break-word; font-family: inherit; background: #f5f5f5; padding: 12px; border-radius: 4px;">${escapeHtml(
+                data.report_html || ""
+              )}</pre>`;
+              if (data.chart_image) {
+                html += `<br><br><img src="${data.chart_image}" style="max-width:100%; height:auto; border-radius:8px; margin-top:16px;">`;
+              }
+              html += `<br><br><button class="btn" onclick="tpResetMenu()" style="background-color: #e74c3c;">← Back to Menu</button>`;
+              output.innerHTML = html;
+            } else {
+              output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          })
+          .catch((err) => {
+            output.innerHTML = `<span class="error">❌ Request failed: ${err.message}</span>`;
+          });
+      }
+
+      function tpResetMenu() {
+        document.getElementById("tp-menu").style.display = "";
+        document.getElementById("tp-mainmenu").value = "1";
+        document.getElementById("tp-teamlist").style.display = "none";
+        document.getElementById("tp-playerquery").style.display = "none";
+        document.getElementById("team_player-output").innerHTML = "";
+      }
+
+      // =====================
+      // CRUD operations
+      // =====================
+      function crudOpSwitch() {
+        let type = document.getElementById("crud-type").value;
+        let inFields = document.getElementById("crud-input-fields");
+        let html = "";
+
+        switch (type) {
+          case "list":
+            html =
+              '<label>Number to display (leave blank for all):</label><input id="crud-limit" type="number" placeholder="e.g. 10">';
+            break;
+          case "search":
+            html =
+              '<label>Team keyword:</label><input id="crud-teamkw" type="text">';
+            break;
+          case "insert":
+            html =
+              '<button class="btn" onclick="crudShowInsertForm()">Fill new match fields</button>';
+            break;
+          case "update":
+            html =
+              '<label>Match ID:</label><input id="crud-upid" type="number"><br><button class="btn" onclick="crudShowUpdateForm()">Fill update fields</button>';
+            break;
+          case "delete":
+            html =
+              '<label>Match ID:</label><input id="crud-delid" type="number"><br><button class="btn" onclick="crudConfirmDelete()" style="background-color: #e74c3c;">Confirm Delete</button>';
+            break;
+          case "export":
+            html = "(Click execute to start export)";
+            break;
+          case "recent":
+            html =
+              '<label>Show recent (default 5):</label><input id="crud-recent-n" type="number" value="5">';
+            break;
+        }
+        inFields.innerHTML = html;
+        document.getElementById("crud-output").innerHTML = "";
+      }
+
+      function crudShowInsertForm() {
+        fetch(`${API_BASE}/crud/info`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              let html =
+                '<div style="margin: 10px 0;"><b>Please fill in new match info:</b><br>';
+              let form = '<div id="crud-form">';
+              data.columns.forEach((col) => {
+                form += `<div><label>${col}:</label><input type="text" id="field_${col}" placeholder="${col}"></div>`;
+              });
+              form +=
+                '<button class="btn" onclick="crudDoInsert()">Submit</button></div>';
+              document.getElementById("crud-output").innerHTML = html + form;
+            }
+          });
+      }
+
+      function crudDoInsert() {
+        fetch(`${API_BASE}/crud/info`)
+          .then((res) => res.json())
+          .then((data) => {
+            let fields = {};
+            data.columns.forEach((col) => {
+              let val = document.getElementById(`field_${col}`).value.trim();
+              if (val) {
+                try {
+                  fields[col] = parseInt(val);
+                } catch {
+                  fields[col] = val;
+                }
+              }
+            });
+
+            fetch(`${API_BASE}/crud/insert`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(fields),
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                if (data.success) {
+                  document.getElementById(
+                    "crud-output"
+                  ).innerHTML = `<span class="success">✅ ${data.message}</span>`;
+                } else {
+                  document.getElementById(
+                    "crud-output"
+                  ).innerHTML = `<span class="error">❌ ${data.message}</span>`;
+                }
+              });
+          });
+      }
+
+      function crudShowUpdateForm() {
+        let mid = document.getElementById("crud-upid").value.trim();
+        if (!mid) {
+          document.getElementById("crud-output").innerHTML =
+            "Please enter match ID!";
+          return;
+        }
+
+        fetch(`${API_BASE}/crud/match/${mid}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.success) {
+              fetch(`${API_BASE}/crud/info`)
+                .then((res) => res.json())
+                .then((info) => {
+                  let html = `<div style="margin: 10px 0;"><b>Update info for match ID ${mid}:</b><br>`;
+                  let form = '<div id="crud-form">';
+                  info.columns.forEach((col) => {
+                    if (col !== info.match_id_col) {
+                      form += `<div><label>${col}:</label><input type="text" id="field_${col}" value="${
+                        data.data[col] || ""
+                      }" placeholder="${col}"></div>`;
+                    }
+                  });
+                  form +=
+                    '<button class="btn" onclick="crudDoUpdate()">Submit Update</button></div>';
+                  document.getElementById("crud-output").innerHTML =
+                    html + form;
+                });
+            } else {
+              document.getElementById(
+                "crud-output"
+              ).innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+          });
+      }
+
+      function crudDoUpdate() {
+        let mid = document.getElementById("crud-upid").value.trim();
+        fetch(`${API_BASE}/crud/info`)
+          .then((res) => res.json())
+          .then((data) => {
+            let fields = {};
+            data.columns.forEach((col) => {
+              if (col !== data.match_id_col) {
+                let val = document.getElementById(`field_${col}`).value.trim();
+                if (val) {
+                  try {
+                    fields[col] = parseInt(val);
+                  } catch {
+                    fields[col] = val;
+                  }
+                }
+              }
+            });
+
+            fetch(`${API_BASE}/crud/update/${mid}`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(fields),
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                if (data.success) {
+                  document.getElementById(
+                    "crud-output"
+                  ).innerHTML = `<span class="success">✅ ${data.message}</span>`;
+                } else {
+                  document.getElementById(
+                    "crud-output"
+                  ).innerHTML = `<span class="error">❌ ${data.message}</span>`;
+                }
+              });
+          });
+      }
+
+      function crudConfirmDelete() {
+        let mid = document.getElementById("crud-delid").value.trim();
+        if (!mid) {
+          document.getElementById("crud-output").innerHTML =
+            "Please enter match ID!";
+          return;
+        }
+
+        if (
+          confirm(
+            `Are you sure you want to delete match ID ${mid}? This action cannot be undone!`
+          )
+        ) {
+          fetch(`${API_BASE}/crud/delete/${mid}`, {
+            method: "POST",
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.success) {
+                document.getElementById(
+                  "crud-output"
+                ).innerHTML = `<span class="success">✅ ${data.message}</span>`;
+              } else {
+                document.getElementById(
+                  "crud-output"
+                ).innerHTML = `<span class="error">❌ ${data.message}</span>`;
+              }
+            });
+        }
+      }
+
+      function doCrudOp() {
+        let type = document.getElementById("crud-type").value;
+        let output = document.getElementById("crud-output");
+
+        output.innerHTML = '<span class="loading">⏳ Processing...</span>';
+
+        switch (type) {
+          case "list":
+            let limit = document.getElementById("crud-limit").value.trim();
+            let url = limit
+              ? `${API_BASE}/crud/matches?limit=${limit}`
+              : `${API_BASE}/crud/matches`;
+            fetch(url)
+              .then((res) => res.json())
+              .then((data) => {
+                if (data.success) {
+                  let tableHtml = generateCrudTable(data.data);
+                  output.innerHTML =
+                    `<span class="success">✓ Found ${data.count} records${
+                      limit ? ` (showing ${Math.min(limit, data.count)})` : ""
+                    }</span><br>` + tableHtml;
+                } else {
+                  output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+                }
+              })
+              .catch(
+                (err) =>
+                  (output.innerHTML = `<span class="error">❌ Error: ${err.message}</span>`)
+              );
+            break;
+
+          case "search":
+            let kw = document.getElementById("crud-teamkw").value.trim();
+            if (!kw) {
+              output.innerHTML = "Please enter team keyword!";
+              return;
+            }
+            fetch(`${API_BASE}/crud/search-team`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ keyword: kw }),
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                if (data.success) {
+                  let tableHtml = generateCrudTable(data.data);
+                  output.innerHTML =
+                    `<span class="success">✓ Found ${data.count} matching records (keyword: "${kw}")</span><br>` +
+                    tableHtml;
+                } else {
+                  output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+                }
+              })
+              .catch(
+                (err) =>
+                  (output.innerHTML = `<span class="error">❌ Error: ${err.message}</span>`)
+              );
+            break;
+
+          case "insert":
+            crudShowInsertForm();
+            break;
+
+          case "update":
+            crudShowUpdateForm();
+            break;
+
+          case "delete":
+            crudConfirmDelete();
+            break;
+
+          case "export":
+            window.location.href = `${API_BASE}/crud/export-csv`;
+            output.innerHTML =
+              '<span class="success">✓ CSV export started</span>';
+            break;
+
+          case "recent":
+            let n = document.getElementById("crud-recent-n").value || 5;
+            fetch(`${API_BASE}/crud/recent?n=${n}`)
+              .then((res) => res.json())
+              .then((data) => {
+                if (data.success) {
+                  let tableHtml = generateCrudTable(data.data);
+                  output.innerHTML =
+                    `<span class="success">✓ Found ${data.count} recent records</span><br>` +
+                    tableHtml;
+                } else {
+                  output.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+                }
+              })
+              .catch(
+                (err) =>
+                  (output.innerHTML = `<span class="error">❌ Error: ${err.message}</span>`)
+              );
+            break;
+        }
+      }
+
+      crudOpSwitch();
+    </script>
+  </body>
+</html>
